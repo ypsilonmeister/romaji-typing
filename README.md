@@ -1,8 +1,14 @@
 # タイプクラフト（romaji-typing）
 
-小学2年生の子どものためのローマ字入力れんしゅうアプリ。設計中。
+[公開版で遊ぶ](https://ypsilonmeister.github.io/romaji-typing/)
 
-画面にキーボードを表示し、次に押すキーと使う指を案内しながら、かな→ローマ字の変換そのものを遊びとして学ぶ Web アプリ。IME の変換操作なしに、アプリ側の照合で遊べる形にする。
+小学2年生の子どものためのローマ字入力れんしゅうアプリ。画面のキーボードで次に押すキーと使う指を確認しながら、かなをローマ字で入力します。
+
+- **レッスン** — Stage A（ホームポジション）から始め、クリアすると Stage B（中指の上段）が開きます。
+- **テーマで あそぶ** — 好きなテーマを選び、そのテーマのことばを打ちます。
+- **しりとり** — アプリと交互に、前のことばに続くことばをローマ字で打ちます。
+
+物理キーボードを使い、日本語 IME をオフにして英字を直接入力できる状態にしてください。
 
 ## 開発
 
@@ -16,6 +22,9 @@ npm run build    # 型チェックと dist/ へのビルド
 npm run preview  # ビルド結果の確認
 ```
 
+ビルド結果のブラウザスモークテストは、`npm run build` の後に `npx playwright install chromium` と `npm run test:smoke` を実行します。
+
+PR では GitHub Actions がテスト、型チェック、ビルド、Chromium でのスモークテストを実行します。
 `main` への push で、GitHub Actions がテストとビルドを行い、GitHub Pages に公開する。
 
 ## 設計文書
@@ -27,5 +36,5 @@ npm run preview  # ビルド結果の確認
 ## 前提
 
 - 対象デバイス: MacBook Air（ChromeOS Flex）の物理キーボード、Chrome ブラウザ
-- 技術構成（予定）: TypeScript + React + Vite、GitHub Pages、進捗は端末内（IndexedDB）のみ・外部送信なし
+- 技術構成: TypeScript + React + Vite、GitHub Pages、Vitest・Playwright。進捗と練習記録は端末内の IndexedDB に保存します。
 - 設計原則: 点数を目的にしない、減点なし、ドリル型の反復にしない（yubi-labo の家族の合意を継承）
